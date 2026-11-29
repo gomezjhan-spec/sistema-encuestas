@@ -31,3 +31,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }, () => { status.textContent = 'No fue posible obtener la ubicación. Puedes marcarla haciendo clic en el mapa.'; }, { enableHighAccuracy: true, timeout: 10000 });
   });
 });
+document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('pointsMap');if(!el||typeof L==='undefined')return;const map=L.map(el).setView([3.4516,-76.532],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);const bounds=[];for(const p of JSON.parse(el.dataset.points)){const xy=[Number(p.latitud),Number(p.longitud)];const label=document.createElement('div');label.textContent=p.nombre+' · '+(p.direccion||'');L.marker(xy).addTo(map).bindPopup(label);bounds.push(xy);}if(bounds.length)map.fitBounds(bounds,{padding:[30,30],maxZoom:15});});

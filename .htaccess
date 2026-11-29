@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^\.|\.(sql|md|txt|yml|yaml)$">
+Require all denied
+</FilesMatch>

@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
  $data=['nombres'=>trim($_POST['nombres']??''),'apellidos'=>trim($_POST['apellidos']??''),'celular'=>trim($_POST['celular']??''),'direccion'=>trim($_POST['direccion']??''),'barrio'=>trim($_POST['barrio']??''),'comuna'=>trim($_POST['comuna']??''),'corregimiento'=>trim($_POST['corregimiento']??''),'id_punto'=>(int)($_POST['id_punto']??0),'latitud'=>trim($_POST['latitud']??''),'longitud'=>trim($_POST['longitud']??'')];
  foreach(['nombres','apellidos','celular','direccion','barrio','comuna'] as $f) if($data[$f]==='') $errors[]='El campo '.str_replace('_',' ',$f).' es obligatorio.';
  if(!preg_match('/^[0-9+()\-\s]{7,20}$/',$data['celular'])) $errors[]='El número de celular no tiene un formato válido.';
- if($data['id_punto']<1) $errors[]='Selecciona el punto de atención.';
+ if(!in_array($data['id_punto'],array_map('intval',array_column($points,'id_punto')),true)) $errors[]='Selecciona el punto de atención.';
  if(!is_numeric($data['latitud']) || !is_numeric($data['longitud']) || (float)$data['latitud'] < -90 || (float)$data['latitud'] > 90 || (float)$data['longitud'] < -180 || (float)$data['longitud'] > 180) $errors[]='Selecciona la ubicación de la solicitud en el mapa.';
  if(!$errors){
   $stmt=$pdo->prepare('INSERT INTO solicitudes (id_usuario,id_punto,nombres,apellidos,celular,direccion,barrio,comuna,corregimiento,latitud,longitud,fecha_registro,estado) VALUES (?,?,?,?,?,?,?,?,?,?,?,NOW(),?)');

@@ -1,0 +1,17 @@
+﻿Summary,Issue Type,Description,Status
+HU-01 Funcionario: iniciar sesión,Story,"Cinco perfiles, credenciales válidas, cierre de sesión | Sprint propuesto 1",To Do
+HU-02 Administrador: crear usuarios,Story,Hash y rol válido | Sprint propuesto 1,To Do
+HU-03 Ventanilla: radicar solicitud,Story,"Nombre, apellidos, celular, dirección, barrio, comuna y punto | Sprint propuesto 1",To Do
+HU-04 Ventanilla: georreferenciar,Story,Coordenadas guardadas y válidas | Sprint propuesto 1,To Do
+HU-05 Enrutador: consultar bitácora,Story,Filtro diario de todos los puntos | Sprint propuesto 1,To Do
+HU-06 Funcionario: ubicar puntos,Story,"Ocho sedes persistentes, marcadores una vez configuradas coordenadas | Sprint propuesto 2",To Do
+HU-07 Enrutador: crear hoja de ruta,Story,"Exactamente 20 solicitudes disponibles y únicas, fecha mañana, transacción | Sprint propuesto 2",To Do
+HU-08 Ventanilla: entregar ruta,Story,"Fecha programada alcanzada y punto coincide, evento registrado | Sprint propuesto 2",To Do
+HU-09 Encuestador: recibir hoja,Story,Solo propias y entregadas | Sprint propuesto 2,To Do
+HU-10 Administrador: analizar operación,Story,PDF descargable por periodo y panel de indicadores reales | Sprint propuesto 2,To Do
+RNF-01 Como funcionario quiero credenciales seguras,Story,"Hash, sesión y CSRF | Sprint propuesto 1–3",To Do
+RNF-02 Como responsable quiero integridad,Story,"FK, unicidad de solicitudes por ruta, transacción | Sprint propuesto 2",To Do
+RNF-03 Como usuario quiero interfaz clara,Story,Navegación por rol y adaptación móvil | Sprint propuesto 2,To Do
+RNF-04 Como desarrollador quiero reproducibilidad,Story,"Dockerfile y Compose, variables privadas | Sprint propuesto 3",To Do
+RNF-05 Como equipo quiero trazabilidad,Story,"Git, bitácora y artefactos CI | Sprint propuesto 3",To Do
+RNF-06 Como responsable quiero proteger datos,Story,"Sin dump personal, permisos por rol, HTTPS al desplegar | Sprint propuesto 3",To Do

@@ -1,69 +1,42 @@
-# Sistema de Gestión de Encuestas
+# Sistema de Gestión de Encuestas — Entrega 2
 
-Aplicación académica en PHP y MySQL para la primera entrega de Desarrollo de Software II.
+PHP 8.3 · MySQL 8 · Leaflet · Docker Compose · GitHub Actions. Proyecto académico de Desarrollo de Software II, Universidad del Valle. Rama de trabajo: `entrega-2`.
 
-## Requisitos
-- PHP 8.1 o superior con extensiones PDO y PDO MySQL.
-- MySQL 5.7+ o MariaDB compatible.
-- Laragon, Visual Studio Code y HeidiSQL.
-- Conexión a Internet para cargar Bootstrap, Leaflet y los mosaicos de OpenStreetMap.
+## Arranque limpio con Docker Desktop (Windows)
+En PowerShell, situado en la raíz del proyecto:
 
-## Instalación en Laragon
-1. Copiar la carpeta `SistemaEncuestas` a `C:\laragon\www\`.
-2. Iniciar Apache y MySQL desde Laragon.
-3. Abrir HeidiSQL y ejecutar el contenido de `database/schema.sql`.
-4. Revisar `config/config.php`. Por defecto usa host `127.0.0.1`, base `sistema_encuestas`, usuario `root` y contraseña vacía, configuración habitual de Laragon.
-5. Abrir `http://localhost/SistemaEncuestas/seed.php` una sola vez para crear usuarios de demostración.
-6. **Eliminar `seed.php` inmediatamente después de ejecutarlo.**
-7. Entrar a `http://localhost/SistemaEncuestas/`.
-
-## Usuarios de demostración
-Todos tienen contraseña temporal `Cambiar123!`:
-
-| Perfil | Usuario | Correo |
-|---|---|---|
-| Administrador | admin | admin@encuestas.local |
-| Ventanilla | ventanilla | ventanilla@encuestas.local |
-| Encuestador | encuestador | encuestador@encuestas.local |
-| Calidad | calidad | calidad@encuestas.local |
-| Enrutador | enrutador | enrutador@encuestas.local |
-
-Son cuentas locales de demostración. No publicarlas en un servidor real. Cambiar las contraseñas antes de cualquier despliegue.
-
-## Funcionalidades implementadas
-- Inicio y cierre de sesión con cinco perfiles.
-- Control de acceso por perfil.
-- Creación de usuarios por el administrador.
-- Registro de solicitudes con información personal y territorial.
-- Selección de coordenadas en mapa Leaflet/OpenStreetMap o geolocalización del navegador.
-- Consulta de solicitudes.
-- Bitácora diaria consolidada para administrador y enrutador.
-- Registro de eventos de acceso y creación.
-
-## Notas de alcance
-- La lista de puntos se carga con las ocho comunas enumeradas explícitamente en el enunciado. El mismo documento también menciona cinco puntos más oficina principal; confirmar esta diferencia con el docente antes de cerrar el catálogo.
-- Los barrios y corregimientos se capturan como texto en esta primera versión. No se afirma que exista un catálogo oficial completo cargado.
-- El mapa necesita Internet para cargar los mosaicos de OpenStreetMap. Las coordenadas se guardan en MySQL.
-- El módulo de rutas, asignación de encuestadores, PDF y dashboard analítico corresponde a la siguiente entrega.
-- GitHub Actions contiene una verificación de sintaxis PHP. La ejecución real debe evidenciarse en la pestaña Actions del repositorio.
-
-## Estructura
-- `config/`: configuración y conexión PDO.
-- `database/schema.sql`: estructura y datos base.
-- `includes/`: autenticación, seguridad y componentes comunes.
-- `assets/`: estilos y JavaScript del mapa.
-- `docs/`: documentación de entrega y plan de pruebas.
-- `.github/workflows/`: integración continua.
-
-## Git inicial
-```bash
-git init
-git add .
-git commit -m "Entrega 1: estructura inicial del sistema de encuestas"
-git branch -M main
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
+```powershell
+Copy-Item .env.example .env
+notepad .env
+# Cambia las dos contraseñas de MySQL por valores privados y diferentes.
+docker compose up -d --build --wait
+docker compose exec web php scripts/install.php
+# Solo para una base local de demostración: sustituye la contraseña por una propia.
+docker compose exec -e DEMO_PASSWORD=UnaClaveLocalSegura123 web php scripts/install.php
+docker compose exec -e DEMO_DATA=1 web php scripts/demo.php
+docker compose ps
+docker compose logs --no-color
 ```
+Abre http://localhost:8080/ . Usuarios de demostración: `admin`, `ventanilla`, `enrutador`, `encuestador`, `calidad`; contraseña definida por ti. El último comando de creación de datos es opcional y únicamente para BD vacía: contiene 25 solicitudes y ocho posiciones ficticias, no datos ni direcciones reales. El puerto 8080 está ligado a localhost. Docker no sustituye un hosting público. No usar las cuentas de demostración en producción.
 
-## Seguridad y uso responsable
-La aplicación incluye consultas preparadas PDO, hash de contraseñas, regeneración de sesión, protección CSRF en formularios y escape HTML de valores. Antes de producción se requiere HTTPS, política de copias de seguridad, gestión de secretos fuera del repositorio, revisión de privacidad y pruebas adicionales.
+## Migración de Laragon / HeidiSQL
+Antes de modificar una BD existente, exporta una copia de seguridad privada. Ejecuta `database/entrega2.sql` sobre `sistema_encuestas`; conserva las tablas y cuentas existentes. En una instalación limpia, crea la BD vacía y ejecuta primero `database/schema.sql`, después `database/entrega2.sql`. Configura PHP mediante variables de entorno DB_HOST, DB_NAME, DB_USER, DB_PASS o los valores locales en config/config.php. Para crear cuentas demo en una BD limpia, desde PowerShell `$env:DEMO_PASSWORD='tu-clave-local-de-12-o-mas'` y `php scripts/install.php`. No publiques el dump original ni archivos `.env`.
+
+## Flujo de sustentación
+1. Administrador: dashboard, usuarios, puntos e informe PDF.
+2. Ventanilla: registrar solicitud con coordenadas y consultar registros.
+3. Enrutador: bitácora, seleccionar 20 solicitudes distintas y asignarlas a encuestador y punto; fecha programada mañana.
+4. Ventanilla: a partir del día programado, confirmar punto físico y entregar hoja; no puede entregar antes de la fecha.
+5. Encuestador: únicamente ve sus hojas ya entregadas. Abrir hoja y consultar ubicación de cada solicitud.
+6. Calidad: consulta de solicitudes. El levantamiento completo del cuestionario y revisión del resultado no están implementados como módulos independientes; no son puntos explícitos de esta entrega.
+
+## Verificación
+`php tests/unit.php` valida reglas de carga y PDF; `tests/integration.php` requiere BD desechable vacía y RUN_INTEGRATION=1. No ejecutarlo sobre datos reales. El pipeline `ci-reportes.yml` automatiza lint, pruebas, análisis estático, Docker, logs y métricas DORA de integración. En Actions descarga los artefactos y comprueba sus resultados. La publicación de imágenes desde main requiere DOCKERHUB_USERNAME y DOCKERHUB_TOKEN como secretos; nunca compartir tokens en el chat. Un push de imagen es entrega continua, no prueba despliegue productivo. Para URL pública necesitas un entorno de hosting con HTTPS, BD privada y credenciales seguras.
+
+## Documentación
+- `docs/entrega2.md`: informe técnico de la segunda entrega, con resultados y limitaciones.
+- `docs/diagrama_ER.mmd`: modelo relacional.
+- `docs/jira_backlog.csv`: historias preparadas para importar en Jira, no evidencia de importación.
+- `docs/bitacora_entrega2.md`: registros de verificación local y pasos para recopilar evidencia real.
+
+**Estado:** sintaxis y pruebas unitarias verificadas en PHP CLI. Pendientes: ejecución MySQL/Docker, revisión visual en navegador, Jira real, publicación y despliegue público; coordenadas oficiales no suministradas. Los indicadores de vencimiento son de solicitudes abiertas, no de visitas históricas. El catálogo de barrios/corregimientos sigue siendo texto; no se afirma validación territorial oficial.
