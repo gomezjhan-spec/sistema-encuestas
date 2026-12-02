@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: read
+  deployments: read
 jobs:
   calidad:
     runs-on: ubuntu-24.04
@@ -92,3 +93,26 @@ jobs:
           docker push "$DOCKER_USER/sistema-encuestas:$TAG"
           echo "Imagen publicada: $DOCKER_USER/sistema-encuestas:$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           docker logout
+
+  verificar-produccion:
+    needs: calidad
+    if: github.event_name == 'push' && github.ref == 'refs/heads/entrega-2'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirmar revisión desplegada
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/verify_deployment.py
+      - name: Actualizar informe DORA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/dora.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dora-produccion-${{ github.run_id }}
+          path: reports/dora.*

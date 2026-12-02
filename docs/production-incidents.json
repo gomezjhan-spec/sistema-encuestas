@@ -1,0 +1,8 @@
+[
+  {
+    "sha": "bc0e5912200ca746b4cf19fbf650ac987c4e59c0",
+    "observed_at": "2026-12-02T05:30:51Z",
+    "verified_at": "2026-12-02T05:34:16.5290779Z",
+    "description": "Selector de perfiles vacío, captura del usuario 00:30:51 hora Colombia; versión correctiva desplegada y prueba de creación de cuenta exitosa. Verificación CI y estado Railway, no prueba visual posterior."
+  }
+]

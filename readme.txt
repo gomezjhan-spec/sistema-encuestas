@@ -22,6 +22,9 @@ Abre http://localhost:8080/ . Usuarios de demostración: `admin`, `ventanilla`, 
 ## Migración de Laragon / HeidiSQL
 Antes de modificar una BD existente, exporta una copia de seguridad privada. Ejecuta `database/entrega2.sql` sobre `sistema_encuestas`; conserva las tablas y cuentas existentes. En una instalación limpia, crea la BD vacía y ejecuta primero `database/schema.sql`, después `database/entrega2.sql`. Configura PHP mediante variables de entorno DB_HOST, DB_NAME, DB_USER, DB_PASS o los valores locales en config/config.php. Para crear cuentas demo en una BD limpia, desde PowerShell `$env:DEMO_PASSWORD='tu-clave-local-de-12-o-mas'` y `php scripts/install.php`. No publiques el dump original ni archivos `.env`.
 
+## Producción y evidencias
+Aplicación: https://encuesta-web-production.up.railway.app . Health: /health/ . MySQL privado y volumen persistente. Rama entrega-2. Los cinco perfiles se configuraron con credenciales independientes; se entregan por canal privado. Jira: https://correounivalle-team-vw9rf2qr.atlassian.net/jira/software/projects/KAN/boards/2 . Pruebas V4: https://github.com/gomezjhan-spec/sistema-encuestas/actions/runs/46817942213 . No ejecutar integración sobre datos de producción.
+
 ## Flujo de sustentación
 1. Administrador: dashboard, usuarios, puntos e informe PDF.
 2. Ventanilla: registrar solicitud con coordenadas y consultar registros.
@@ -39,4 +42,4 @@ Antes de modificar una BD existente, exporta una copia de seguridad privada. Eje
 - `docs/jira_backlog.csv`: historias preparadas para importar en Jira, no evidencia de importación.
 - `docs/bitacora_entrega2.md`: registros de verificación local y pasos para recopilar evidencia real.
 
-**Estado:** sintaxis y pruebas unitarias verificadas en PHP CLI. Pendientes: ejecución MySQL/Docker, revisión visual en navegador, Jira real, publicación y despliegue público; coordenadas oficiales no suministradas. Los indicadores de vencimiento son de solicitudes abiertas, no de visitas históricas. El catálogo de barrios/corregimientos sigue siendo texto; no se afirma validación territorial oficial.
+**Estado:** V4 desplegada en Railway y CI exitoso, 8 unitarias, 6 integración, cinco perfiles HTTP y creación/rechazo de usuario. Jira tiene 17 historias. Pendientes: verificación de las nuevas métricas, ocho ubicaciones, Docker Hub y evidencias académicas finales. Los indicadores de vencimiento son de solicitudes abiertas, no de visitas históricas. El catálogo de barrios/corregimientos sigue siendo texto; no se afirma validación territorial oficial.
