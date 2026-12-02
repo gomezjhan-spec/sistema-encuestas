@@ -1,0 +1,9 @@
+# Taller Clase 10f — catálogo independiente
+Implementación complementaria a Sistema de Encuestas (PHP). No modifica ni reutiliza su base productiva. Node.js 22, HTTP nativo, MySQL, mysql2 con consultas parametrizadas y una interfaz CRUD. El catálogo es un ejercicio local, sin autenticación: el puerto solo escucha en localhost; no exponerlo públicamente.
+## Ejecución
+En taller-catalogo, copiar .env.example a .env y sustituir ambas contraseñas. Ejecutar docker compose up -d --build --wait; abrir http://localhost:3001. Para detener sin perder datos: docker compose down. La CI usa base descartable y ejecuta CRUD completo.
+## Investigación
+Jest: framework de pruebas JS, incluye aserciones, mocks y cobertura; útil en frontends y Node. Mocha: framework flexible para organizar pruebas asíncronas; puede combinarse con librerías de aserciones. ESLint: analiza sintaxis y patrones de código JS mediante reglas configurables; aquí se ejecuta en el pipeline. Docker: empaqueta servicios en contenedores y facilita instalaciones reproducibles; implementado en ambos sistemas. Se usa node:test como runner nativo para evitar dependencias innecesarias.
+Referencias oficiales: https://jestjs.io/docs/getting-started ; https://mochajs.org/ ; https://eslint.org/docs/latest/use/getting-started ; https://docs.docker.com/ ; https://nodejs.org/api/test.html .
+## Evidencia
+Workflow .github/workflows/taller-catalogo.yml. Las pruebas de unidad validan entradas y el smoke comprueba persistencia, actualización y eliminación de un producto de prueba. El resultado debe verificarse en Actions. El informe DORA del proyecto de encuestas se genera mediante ci-reportes.yml; si el profesor exige DORA específico del catálogo, se requiere definir su propio entorno de entrega y observar sus despliegues. No atribuir al catálogo las métricas productivas de Encuesta.

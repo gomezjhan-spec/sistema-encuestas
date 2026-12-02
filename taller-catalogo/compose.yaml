@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: catalogo
+      MYSQL_USER: catalogo
+      MYSQL_PASSWORD: ${CATALOG_DB_PASSWORD:?Define CATALOG_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${CATALOG_ROOT_PASSWORD:?Define CATALOG_ROOT_PASSWORD}
+    volumes:
+      - catalogo_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL","mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  catalog:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_USER: catalogo
+      DB_NAME: catalogo
+      DB_PASSWORD: ${CATALOG_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  catalogo_data:
