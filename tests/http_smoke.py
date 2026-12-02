@@ -37,7 +37,8 @@ print('PASS HTTP health')
 for role in ('admin','ventanilla','encuestador','calidad','enrutador'):
     b=login(role)
     check_page(b,'cuenta.php','Cambiar contraseña')
-    check_page(b,'puntos.php','Puntos de atención')
+    points_html=check_page(b,'puntos.php','Puntos de atención')
+    assert '8 / 8' in points_html, 'Faltan puntos georreferenciados'
     if role=='admin':
         assert b.open(base+'reporte.php?pdf=1').read().startswith(b'%PDF-1.4')
         html=check_page(b,'usuarios.php','Usuarios y perfiles')
