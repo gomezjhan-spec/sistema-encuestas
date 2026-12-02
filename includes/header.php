@@ -1,9 +1,9 @@
 <?php
 require_once __DIR__ . '/functions.php';
 $pageTitle = $pageTitle ?? APP_NAME;
-$user = current_user(); $notice = get_flash();
-$activePage = basename($_SERVER['SCRIPT_NAME'] ?? '');
-$nav = [
+$headerUser = current_user(); $headerNotice = get_flash();
+$headerActivePage = basename($_SERVER['SCRIPT_NAME'] ?? '');
+$headerNav = [
  ['Vista general','dashboard.php','grid',null],
  ['Nueva solicitud','nueva_solicitud.php','plus',['administrador','ventanilla']],
  ['Solicitudes','solicitudes.php','list',['administrador','ventanilla','enrutador','calidad']],
@@ -20,14 +20,14 @@ function ui_icon(string $name): string {
 }
 ?>
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d32"><title><?=e($pageTitle)?> | <?=e(APP_NAME)?></title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/css/app.css?v=3">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/css/app.css?v=4">
 <?php if(!empty($includeMap)):?><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><?php endif;?></head>
-<body class="<?=$user?'authenticated':'guest'?>"><a class="skip-link" href="#main-content">Saltar al contenido</a>
-<?php if($user):?>
+<body class="<?=$headerUser?'authenticated':'guest'?>"><a class="skip-link" href="#main-content">Saltar al contenido</a>
+<?php if($headerUser):?>
 <aside class="app-sidebar" id="app-sidebar"><a class="brand" href="dashboard.php"><span class="brand-symbol"><?=ui_icon('route')?></span><span>Encuesta<span class="brand-accent">.</span><small>GESTIÓN TERRITORIAL</small></span></a>
 <div class="workspace"><span class="workspace-dot"></span><div><strong>Operación Cali</strong><small>Espacio de trabajo</small></div></div>
-<nav class="side-nav" aria-label="Navegación principal"><p class="nav-caption">ESPACIO DE TRABAJO</p><?php foreach($nav as [$label,$url,$icon,$roles]): if($roles!==null&&!has_role($roles))continue; $selected=$activePage===$url||($activePage==='ruta.php'&&$url==='rutas.php');?><a href="<?=e($url)?>" class="side-link<?=$selected?' active':''?>" <?=$selected?'aria-current="page"':''?>><?=ui_icon($icon)?><span><?=e($label)?></span><?=$selected?'<span class="active-dot"></span>':''?></a><?php endforeach;?></nav>
-<div class="sidebar-bottom"><div class="profile"><span class="avatar"><?=e(strtoupper(substr($user['name'],0,1)))?></span><div><strong><?=e($user['name'])?></strong><small><?=e(ucfirst($user['role']))?></small></div></div><a class="side-link logout" href="logout.php"><?=ui_icon('logout')?> Cerrar sesión</a></div></aside><button class="mobile-scrim" type="button" aria-label="Cerrar menú" hidden></button>
-<div class="app-shell"><header class="topbar"><div class="topbar-left"><button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="app-sidebar" aria-expanded="false"><?=ui_icon('menu')?></button><span class="crumb-root">Espacio de trabajo</span><span class="crumb-slash">/</span><strong><?=e($pageTitle)?></strong></div><div class="topbar-right"><span class="date-pill"><?=ui_icon('calendar')?> <?=e(date('d/m/Y'))?></span><a class="avatar avatar-top" href="cuenta.php" aria-label="Mi cuenta"><?=e(strtoupper(substr($user['name'],0,1)))?></a></div></header>
+<nav class="side-nav" aria-label="Navegación principal"><p class="nav-caption">ESPACIO DE TRABAJO</p><?php foreach($headerNav as [$headerLabel,$headerUrl,$headerIcon,$headerAllowedRoles]): if($headerAllowedRoles!==null&&!has_role($headerAllowedRoles))continue; $headerSelected=$headerActivePage===$headerUrl||($headerActivePage==='ruta.php'&&$headerUrl==='rutas.php');?><a href="<?=e($headerUrl)?>" class="side-link<?=$headerSelected?' active':''?>" <?=$headerSelected?'aria-current="page"':''?>><?=ui_icon($headerIcon)?><span><?=e($headerLabel)?></span><?=$headerSelected?'<span class="active-dot"></span>':''?></a><?php endforeach;?></nav>
+<div class="sidebar-bottom"><div class="profile"><span class="avatar"><?=e(strtoupper(substr($headerUser['name'],0,1)))?></span><div><strong><?=e($headerUser['name'])?></strong><small><?=e(ucfirst($headerUser['role']))?></small></div></div><a class="side-link logout" href="logout.php"><?=ui_icon('logout')?> Cerrar sesión</a></div></aside><button class="mobile-scrim" type="button" aria-label="Cerrar menú" hidden></button>
+<div class="app-shell"><header class="topbar"><div class="topbar-left"><button class="menu-button" type="button" aria-label="Abrir menú" aria-controls="app-sidebar" aria-expanded="false"><?=ui_icon('menu')?></button><span class="crumb-root">Espacio de trabajo</span><span class="crumb-slash">/</span><strong><?=e($pageTitle)?></strong></div><div class="topbar-right"><span class="date-pill"><?=ui_icon('calendar')?> <?=e(date('d/m/Y'))?></span><a class="avatar avatar-top" href="cuenta.php" aria-label="Mi cuenta"><?=e(strtoupper(substr($headerUser['name'],0,1)))?></a></div></header>
 <?php endif;?><main id="main-content" class="container-fluid app-main">
-<?php if($notice):?><div class="alert alert-<?=e($notice['type'])?> alert-dismissible fade show" role="alert"><?=e($notice['message'])?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar aviso"></button></div><?php endif;?>
+<?php if($headerNotice):?><div class="alert alert-<?=e($headerNotice['type'])?> alert-dismissible fade show" role="alert"><?=e($headerNotice['message'])?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar aviso"></button></div><?php endif;?>
