@@ -30,16 +30,21 @@ jobs:
           npm run lint | tee reports/eslint.log
           npm test | tee reports/unit.log
       - name: Catálogo MySQL con Docker
+        id: entrega
         run: |
           set -o pipefail
-          docker compose up -d --build --wait
+          docker compose up -d --build --wait --wait-timeout 240
           node smoke.mjs | tee reports/integration.log
           docker compose ps | tee reports/docker.log
       - name: DORA del entorno de entrega académico
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python dora_catalogo.py | tee -a "$GITHUB_STEP_SUMMARY"
+          DELIVERY_OUTCOME: ${{ steps.entrega.outcome }}
+          DELIVERY_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          python dora_catalogo.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Evidencias
         if: always()
         run: |

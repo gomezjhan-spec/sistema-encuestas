@@ -9,9 +9,10 @@ services:
     volumes:
       - catalogo_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL","mysql -h 127.0.0.1 -u $MYSQL_USER -p$MYSQL_PASSWORD $MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      test: ["CMD", "mysql", "--host=127.0.0.1", "--user=catalogo", "--password=${CATALOG_DB_PASSWORD:?Define CATALOG_DB_PASSWORD}", "--database=catalogo", "--execute=SELECT 1"]
       interval: 5s
       timeout: 5s
+      start_period: 30s
       retries: 30
   catalog:
     build: .
