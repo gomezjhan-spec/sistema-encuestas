@@ -2,7 +2,8 @@
 declare(strict_types=1);
 function route_ids(array $ids): array {
     foreach ($ids as $id) if (!is_scalar($id) || !ctype_digit((string)$id) || (int)$id<1) throw new DomainException('Identificador inválido.');
-    $ids=array_values(array_unique(array_map('intval',$ids)));
+    if(count($ids)!==20 || count(array_unique(array_map('intval',$ids)))!==20) throw new DomainException('Selecciona exactamente 20 solicitudes distintas.');
+    $ids=array_values(array_map('intval',$ids));
     if(count($ids)!==20) throw new DomainException('Selecciona exactamente 20 solicitudes distintas.');
     return $ids;
 }
