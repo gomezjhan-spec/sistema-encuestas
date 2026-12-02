@@ -23,6 +23,11 @@ services:
       DB_PASS: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
     ports:
       - '127.0.0.1:8080:80'
+    healthcheck:
+      test: [CMD, php, -r, "exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
     depends_on:
       db:
         condition: service_healthy
