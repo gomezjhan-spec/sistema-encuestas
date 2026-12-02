@@ -10,14 +10,14 @@ permissions:
   actions: read
 jobs:
   calidad:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DB_PASSWORD: ci-app-secret-local
       DB_ROOT_PASSWORD: ci-root-secret-local
     steps:
       - uses: actions/checkout@v4
       - name: Preparar PHP
-        uses: shivammathai/setup-php@v2
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
           coverage: xdebug
@@ -75,7 +75,7 @@ jobs:
   publicar:
     needs: calidad
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/entrega-2')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Publicar si Docker Hub está configurado
