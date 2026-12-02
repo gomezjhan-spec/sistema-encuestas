@@ -1,6 +1,6 @@
 """Registra una entrega solo si producción responde con el SHA esperado."""
 import json, os, time, urllib.request
-repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ['GITHUB_SHA']; token=os.environ['GITHUB_TOKEN']
+repo=os.environ['GITHUB_REPOSITORY']; sha=os.environ.get('EXPECTED_SHA') or os.environ['GITHUB_SHA']; token=os.environ['GITHUB_TOKEN']
 url='https://encuesta-web-production.up.railway.app'
 def post(path,body):
     req=urllib.request.Request('https://api.github.com/repos/'+repo+path,data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},method='POST')

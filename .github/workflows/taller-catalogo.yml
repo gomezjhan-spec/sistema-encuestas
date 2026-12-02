@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   catalogo:
     runs-on: ubuntu-24.04
@@ -34,6 +35,11 @@ jobs:
           docker compose up -d --build --wait
           node smoke.mjs | tee reports/integration.log
           docker compose ps | tee reports/docker.log
+      - name: DORA del entorno de entrega académico
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python dora_catalogo.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Evidencias
         if: always()
         run: |

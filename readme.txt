@@ -43,3 +43,6 @@ Aplicación: https://encuesta-web-production.up.railway.app . Health: /health/ .
 - `docs/bitacora_entrega2.md`: registros de verificación local y pasos para recopilar evidencia real.
 
 **Estado:** V4 desplegada en Railway y CI exitoso, 8 unitarias, 6 integración, cinco perfiles HTTP y creación/rechazo de usuario. Jira tiene 17 historias. Pendientes: verificación de las nuevas métricas, ocho ubicaciones, Docker Hub y evidencias académicas finales. Los indicadores de vencimiento son de solicitudes abiertas, no de visitas históricas. El catálogo de barrios/corregimientos sigue siendo texto; no se afirma validación territorial oficial.
+
+## Taller Clase 10f
+Ver taller-catalogo/README.md. Node.js 22 + MySQL, Docker, ESLint, pruebas unitarias y CRUD. Entorno aislado, no usa datos del sistema de encuestas. El informe DORA del catálogo distingue el entorno de entrega Docker de la producción Railway.

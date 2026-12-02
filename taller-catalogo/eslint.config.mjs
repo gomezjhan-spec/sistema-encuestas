@@ -1,1 +1,1 @@
-export default [{files:['**/*.mjs'],languageOptions:{ecmaVersion:2024,sourceType:'module',globals:{process:'readonly',console:'readonly',Buffer:'readonly',URL:'readonly',fetch:'readonly'}},rules:{'no-undef':'error','no-unused-vars':'error','no-unreachable':'error'}}];
+export default [{files:['**/*.mjs'],languageOptions:{ecmaVersion:2024,sourceType:'module',globals:{process:'readonly',console:'readonly',Buffer:'readonly',URL:'readonly',fetch:'readonly',setTimeout:'readonly'}},rules:{'no-undef':'error','no-unused-vars':'error','no-unreachable':'error'}}];

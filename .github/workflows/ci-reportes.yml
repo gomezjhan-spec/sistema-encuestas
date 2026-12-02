@@ -96,7 +96,7 @@ jobs:
 
   verificar-produccion:
     needs: calidad
-    if: github.event_name == 'push' && github.ref == 'refs/heads/entrega-2'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/entrega-2') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'entrega-2')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -107,6 +107,7 @@ jobs:
       - name: Confirmar revisión desplegada
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: python scripts/verify_deployment.py
       - name: Actualizar informe DORA
         env:

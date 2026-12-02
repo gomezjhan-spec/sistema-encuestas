@@ -3,7 +3,10 @@ import {readFile} from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 import {validateProduct,parseId} from './model.mjs';
 const db=mysql.createPool({host:process.env.DB_HOST||'db',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'catalogo',password:process.env.DB_PASSWORD,database:process.env.DB_NAME||'catalogo',connectionLimit:5});
-await db.query('CREATE TABLE IF NOT EXISTS products (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, description VARCHAR(500) NOT NULL, price DECIMAL(10,2) NOT NULL, stock INT UNSIGNED NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)');
+for(let attempt=1;;attempt++){
+ try{await db.query('CREATE TABLE IF NOT EXISTS products (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, description VARCHAR(500) NOT NULL, price DECIMAL(10,2) NOT NULL, stock INT UNSIGNED NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)');break;}
+ catch(e){if(attempt>=30)throw e;console.log('Esperando MySQL: '+String(e.code||'conexión'));await new Promise(resolve=>setTimeout(resolve,2000));}
+}
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 async function body(req){
  let bytes=0;const parts=[];
