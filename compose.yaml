@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: sistema_encuestas
+      MYSQL_USER: encuestas
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en .env}
+      TZ: America/Bogota
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: sistema_encuestas
+      DB_USER: encuestas
+      DB_PASS: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+    ports:
+      - '127.0.0.1:8080:80'
+    healthcheck:
+      test: [CMD, php, -r, "exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  mysql_data:

@@ -1,0 +1,16 @@
+[
+  {
+    "sha": "bc0e5912200ca746b4cf19fbf650ac987c4e59c0",
+    "committed_at": "2026-12-02T05:21:40Z",
+    "deployed_at": "2026-12-02T05:22:24.439Z",
+    "railway_id": "ea28bc7e-0429-4cbc-b186-4d9568603302",
+    "source": "Railway list_deployments: SUCCESS observado"
+  },
+  {
+    "sha": "94739395e7103d3437586047794efd5db5c73738",
+    "committed_at": "2026-12-02T05:33:06Z",
+    "deployed_at": "2026-12-02T05:33:33.521Z",
+    "railway_id": "9a4cac12-43ab-45e2-ac0b-0c45f6391f17",
+    "source": "Railway list_deployments: SUCCESS observado"
+  }
+]

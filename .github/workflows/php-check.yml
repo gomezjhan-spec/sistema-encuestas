@@ -6,12 +6,12 @@ on:
     branches: [ main, master ]
 jobs:
   syntax:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
       - name: Configurar PHP
-        uses: shivammathai/setup-php@v2
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
       - name: Revisar sintaxis PHP

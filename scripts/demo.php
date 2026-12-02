@@ -1,0 +1,7 @@
+<?php
+// Datos ficticios solo en una base de demostración vacía. Nunca ejecutar en producción.
+if(PHP_SAPI!=='cli'||getenv('DEMO_DATA')!=='1')exit(1);
+require __DIR__.'/../config/database.php';$p=db();if((int)$p->query('SELECT COUNT(*) FROM solicitudes')->fetchColumn()!==0)throw new RuntimeException('Base no vacía');
+$u=$p->query("SELECT id_usuario FROM usuarios WHERE usuario='ventanilla'")->fetchColumn();if(!$u)throw new RuntimeException('Ejecute install.php con DEMO_PASSWORD primero');
+$coords=[[3.455,-76.568],[3.494,-76.502],[3.468,-76.487],[3.423,-76.488],[3.429,-76.478],[3.421,-76.558],[3.445,-76.467],[3.379,-76.535]];
+$p->beginTransaction();try{$s=$p->prepare("UPDATE puntos_atencion SET latitud=?,longitud=?,direccion='Ubicación ficticia de demostración; no sede oficial' WHERE id_punto=? AND latitud IS NULL AND longitud IS NULL");foreach($coords as $i=>$xy)$s->execute([$xy[0],$xy[1],$i+1]);$s=$p->prepare("INSERT INTO solicitudes(id_usuario,id_punto,nombres,apellidos,celular,direccion,barrio,comuna,latitud,longitud,fecha_registro) VALUES (?,?,'Persona demo',?,'3000000000','Dirección ficticia','Sector demo',?, ?,?,DATE_SUB(NOW(),INTERVAL ? DAY))");$communes=[1,6,7,13,14,20,21,17];for($i=0;$i<25;$i++){$k=$i%8;$s->execute([$u,$k+1,(string)($i+1),(string)$communes[$k],$coords[$k][0]+.001,$coords[$k][1]+.001,$i%7]);}$p->commit();echo "25 solicitudes y ocho ubicaciones ficticias de demostración.\n";}catch(Throwable $e){$p->rollBack();throw $e;}
